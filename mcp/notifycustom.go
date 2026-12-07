@@ -53,6 +53,11 @@ func (c *Client) ignoreCustomNotification(context.Context, *ClientRequest[*Param
 // client on the other side of this session, routed through the sending
 // middleware chain like every other server→client message.
 //
+// Notify is the interim surface for modelcontextprotocol/go-sdk#745
+// ("Expose generic SendNotification on ServerSession"); see FORK.md in
+// typographtech/notimux. Upstream PRs #844/#898 track the same
+// capability — when one lands, this fork retires.
+//
 // The method must be one the server may send (a known notification
 // method, or a custom notification method registered by this package);
 // params must be non-nil. If ctx is the context of an in-flight server
